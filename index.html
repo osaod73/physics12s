@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="المحترف في الفيزياء">
+<title>المحترف في الفيزياء</title>
+<style>
+@font-face{font-family:"AppArabic";src:url(fonts/AppArabic-400.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"AppLatin";src:url(fonts/AppLatin-400.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2190-2193,U+2713-2718}
+@font-face{font-family:"AppLatin";src:url(fonts/AppLatin-700.woff) format("woff");font-weight:700;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2190-2193,U+2713-2718}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f2f6f4;--card:#fff;--ink:#17252a;--muted:#5b6b70;--main:#0f766e;--main-d:#115e59;--ok:#15803d;--bad:#b91c1c;--line:#dbe5e1}
+body{background:var(--bg);color:var(--ink);font-family:AppLatin,AppArabic,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:17px;line-height:1.7;-webkit-tap-highlight-color:transparent}
+#app{max-width:540px;margin:auto;padding:16px 14px calc(24px + env(safe-area-inset-bottom));text-align:center;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.btn{display:block;width:100%;min-height:52px;padding:12px 14px;margin:10px 0;border-radius:14px;background:var(--main);color:#fff;font-weight:700;box-shadow:0 3px 10px #0f2f2a26;transition:transform .1s}
+.btn:not(:disabled):active,.ic:not(:disabled):active,.opt:not(:disabled):active{transform:scale(.97)}
+.btn.alt{background:var(--card);color:var(--main-d);border:1.5px solid var(--line);box-shadow:none}
+.btn.danger{background:var(--bad)}
+.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.ic{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 16px;border-radius:99px;background:var(--card);color:var(--main-d);border:1.5px solid var(--line);font-size:15px;font-weight:700}
+.ic:disabled{opacity:.45;cursor:default}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+h1{color:var(--main-d);font-size:25px;line-height:1.5;margin:8px 0}h2{color:var(--main-d);font-size:19px;margin:6px 0}
+.blue{color:var(--main)}.red{color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.opt{display:block;width:100%;min-height:50px;padding:11px 12px;margin:9px 0;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:500}
+.opt.sel{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}
+.opt.off{opacity:.5}
+.opt:disabled{cursor:default}
+.cnt{font-size:13px;opacity:.75;font-weight:400}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:13px;color:var(--muted);line-height:1.4}
+.stats span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 4px}
+.stats b{display:block;color:var(--ink);font-size:18px}
+.qbox{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--main);border-radius:18px;margin:12px 0;padding:12px 14px 14px;box-shadow:0 4px 16px #0f2f2a14}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.timer{display:inline-flex;align-items:center;gap:6px;background:#e6f3f0;color:var(--main-d);border-radius:99px;padding:3px 14px;font-weight:700;font-size:17px}
+.q{font-size:20px;font-weight:700;line-height:1.9;padding:14px 0}
+.qimg{padding:12px 0 8px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 10px;color:var(--muted);font-size:13px}
+.tools .ic{min-height:38px;padding:4px 14px;font-size:14px}
+.actions{min-height:52px}.actions .btn{margin:0}
+.actions .row{gap:8px}
+.ans{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:11px 14px;margin:10px 0;border-radius:16px;background:var(--card);border:2px solid var(--line);text-align:start;font-size:18px;font-weight:500}
+.ans:disabled{cursor:default}
+.ans .key{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border-radius:50%;background:#e6f3f0;color:var(--main-d);font-weight:700}
+.ans .txt{flex:1;min-width:0}
+.ans.ok{background:#e8f7ed;border-color:var(--ok)}.ans.ok .key{background:var(--ok);color:#fff}
+.ans.bad{background:#fdecec;border-color:var(--bad)}.ans.bad .key{background:var(--bad);color:#fff}
+.pic{display:block;max-width:none;height:auto;border-radius:8px;background:#fff}
+.txt .pic{border:1px solid var(--line)}
+.zw{overflow-x:auto;-webkit-overflow-scrolling:touch;text-align:start}
+.zw .pic{margin-inline:auto 0}
+.ph{display:block;padding:10px;border:1.5px dashed var(--line);border-radius:10px;color:var(--muted);font-size:14px;line-height:1.5;text-align:center}
+.sol{border-top:5px solid #f59e0b}
+.sol h2{margin-bottom:8px}
+.bar{height:8px;border-radius:99px;background:#e6f3f0;overflow:hidden;margin:6px 0 2px}
+.bar>i{display:block;height:100%;width:0;background:var(--main);transition:width .2s}
+details{margin:10px 0}summary{list-style:none;background:var(--main-d);color:#fff;padding:13px;border-radius:14px;font-weight:700;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+ul{text-align:start;padding-inline-start:20px}
+#modal{position:fixed;inset:0;background:#0b1f1c99;display:flex;align-items:center;justify-content:center;padding:24px;z-index:9}
+#modal[hidden]{display:none}
+#modal>div{background:#fff;border-radius:20px;padding:20px;max-width:360px;width:100%;text-align:center}
+#modal [hidden]{display:none}
+a{color:var(--main)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="modal" hidden><div><p id="mtext"></p><div class="row"><button class="btn" id="yes">نعم</button><button class="btn danger" id="no">لا</button></div></div></div>
+<script>
+const IMG={"physics":"assets/physics.png","physics12":"assets/physics12.png","pass":"assets/pass.png","fail":"assets/fail.png","passlogo":"assets/passlogo.png","timeless":"assets/timeless.png"},
+SND={"click":"assets/click.mp3","pass":"assets/pass.mp3","fail":"assets/fail.mp3"},DATA_URL="physics.csv",MAP_URL="img/images.json",IMG_CACHE="physics12-img",DATA_CACHE="physics12-data";
+const FB="https://www.facebook.com/androidexams",TIME=150,VERSION="1.8";
+// [اسم الوحدة الترتيبي، عنوان الوحدة، عناوين الدروس، أرقام الدروس (ترقيم متصل عبر الوحدات)]
+const UNITS=[
+["الأولى","الميكانيكا",["الزخم (كمية التحرك) الخطي والدفع","التصادمات","الحركة الدورانية"],[1,2,3]],
+["الثانية","الكهرباء المتحركة",["التيار الكهربائي والمقاومة","دارات التيار المستمر"],[4,5]],
+["الثالثة","الكهرومغناطيسية",["المجال المغناطيسي","القوة المغناطيسية","الحث الكهرومغناطيسي"],[6,7,8]],
+["الرابعة","الفيزياء الحديثة",["نظرية الكم","بنية النواة والإشعاع النووي"],[9,10]]];
+const lessonInfo=n=>{for(let i=0;i<UNITS.length;i++){const j=UNITS[i][3].indexOf(n);if(j>=0)return{u:i+1,t:UNITS[i][2][j]}}};
+// الفصل الدراسي الأول: الوحدتان 1-2، الثاني: الوحدتان 3-4
+const SEMS={1:[1,2,"الفصل الأول"],2:[3,4,"الفصل الثاني"],12:[1,4,"الفصلين"]};
+// رموز عمود YD: 0-4 امتحان وزاري (توجيهي)، 5-25 امتحان تجريبي لمديرية
+const YD={0:"صناعي",1:"دورة 1",2:"دورة 2",3:"إكمال",4:"دراسات",5:"رام الله والبيرة",6:"قلقيلية",7:"جنين",8:"قباطية",9:"رفح",10:"خانيونس",11:"نابلس",12:"بيت لحم",13:"طولكرم",14:"القدس",15:"غرب غزة",16:"الوسطى",17:"سلفيت",18:"جنوب نابلس",19:"شمال الخليل",20:"جنوب الخليل",21:"الخليل",22:"ضواحي القدس",23:"يطا",24:"أريحا",25:"غزة"};
+// صفحة القوانين: [الوحدة، [[الدرس، [[عنوان، صورة]...]]...]]
+const LAWS=[
+["الوحدة الأولى: الميكانيكا",[["الدرس 1: قوانين الزخم (كمية التحرك) الخطي والدفع",[["","ch1s1"]]],["الدرس 2: قوانين التصادمات",[["مقارنة بين جميع أنواع التصادم","ch1s2"]]],["الدرس 3: قوانين الحركة الدائرية",[["مقارنة بين الحركة الخطية والحركة الدائرية (التسميات الفيزيائية)","ch1s31"],["مقارنة بين الحركة الخطية والحركة الدائرية (الصيغ الرياضية)","ch1s32"],["قوانين إضافية للحركة الدائرية","ch1s33"]]]]],
+["الوحدة الثانية: الكهرباء المتحركة",[["الدرس 4: قوانين التيار الكهربائي والمقاومة",[["","ch2s4"]]],["الدرس 5: قوانين دارات التيار المستمر",[["","ch2s5"]]]]],
+["الوحدة الثالثة: الكهرومغناطيسية",[["الدرس 6: قوانين شدة المجال المغناطيسي",[["","ch3s6"]]],["الدرس 7: قوانين القوة المغناطيسية",[["","ch3s7"]]],["الدرس 8: قوانين الحث الكهرومغناطيسي",[["","ch3s8"]]]]]];
+
+const store={get(k){try{return JSON.parse(localStorage.getItem("physics12."+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("physics12."+k,JSON.stringify(v));return true}catch(e){return false}}};
+// row: [unit, lesson, correct, question, solution, A, B, C, D, year, yearCode, code]
+let DB=[],IMGMAP={},mute=!!store.get("mute");
+const ICONS={'exit':'M9 4H5v16h4M15 8l4 4-4 4M19 12H9','home':'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6','speaker':'M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11','mute':'M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6','about':'M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.1','facebook':'M14 21v-8h3l.5-3H14V8c0-1 .5-2 2-2h2V3h-3c-3 0-4 2-4 4v3H8v3h3v8','next':'M15 5l-7 7 7 7','prev':'M9 5l7 7-7 7','result':'M5 21V10M12 21V3M19 21v-7','exceed':'M17 5l-7 7 7 7M10 5l-7 7 7 7','review':'M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1','new':'M12 5v14M5 12h14','return':'M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-2','timer':'M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v4l3 2M9 2h6','t':'M5 12l5 5 9-10','f':'M6 6l12 12M18 6L6 18','zoomin':'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5M11 8v6M8 11h6','zoomout':'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5M8 11h6','show':'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z','hide':'M3 3l18 18M10.6 5.1A9.7 9.7 0 0112 5c6 0 10 7 10 7a17 17 0 01-3 3.7M6.5 6.6A17 17 0 002 12s4 7 10 7c1.7 0 3.2-.4 4.5-1M9.9 9.9a3 3 0 004.2 4.2','laws':'M5 3h11a3 3 0 013 3v15H8a3 3 0 01-3-3zM5 18a3 3 0 013-3h11'};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const players={};for(const k in SND)players[k]=new Audio(SND[k]);
+function play(k){if(mute)return;const a=players[k];a.currentTime=0;a.play().catch(()=>{})}
+let ticker=null,reveal=null,exam=null;
+function stop(){clearInterval(ticker);clearTimeout(reveal)}
+function ask(text,onYes,alertOnly){$("#mtext").textContent=text;$("#modal").hidden=false;$("#yes").textContent=alertOnly?"حسناً":"نعم";$("#no").hidden=!!alertOnly;
+ $("#yes").onclick=()=>{$("#modal").hidden=true;onYes&&onYes()};$("#no").onclick=()=>$("#modal").hidden=true}
+const say=t=>ask(t,null,true);
+function icon(img,label,act,extra=""){return `<button class="ic" data-act="${act}" ${extra}>${svg(img)}<span>${label}</span></button>`}
+let acts={};
+function show(html,a,keep){app.innerHTML=html;acts=a||{};if(!keep)window.scrollTo(0,0);requestAnimationFrame(refit)}
+app.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const[name,arg]=b.dataset.act.split(":");acts[name]&&acts[name](arg)});
+const tap=f=>x=>{play("click");f(x)};
+
+// ===== الصور: الاسم في الجدول -> المسار داخل مجلدات img/01 ... =====
+const src=n=>{n=String(n||"").trim();return n&&IMGMAP[n]?`img/${IMGMAP[n]}.jpg`:null};
+const SCALE={q:1.25,s:1.25,o:1.7,l:2},ZOOM={q:2,s:2,o:2,l:1.8};
+function pic(name,kind,zoom,alt){const u=src(name);
+ return u?`<img class="pic" data-k="${kind}" data-z="${zoom?1:0}" src="${u}" alt="${alt}" decoding="async">`:`<span class="ph">الصورة غير متوفرة${name?" ("+esc(String(name).trim())+")":""}</span>`}
+function fit(img){const nw=img.naturalWidth;if(!nw||!img.parentElement)return;const k=img.dataset.k,pw=img.parentElement.clientWidth||300;
+ img.style.width=(img.dataset.z=="1"?nw*ZOOM[k]:Math.min(nw*SCALE[k],pw))+"px"}
+function refit(){app.querySelectorAll("img.pic").forEach(i=>i.complete&&fit(i))}
+app.addEventListener("load",e=>{if(e.target.tagName=="IMG"&&e.target.classList.contains("pic"))fit(e.target)},true);
+app.addEventListener("error",e=>{const i=e.target;if(i.tagName=="IMG"&&i.classList.contains("pic")){const s=document.createElement("span");s.className="ph";s.textContent="تعذر تحميل الصورة. اتصل بالإنترنت أو نزّل الصور من الصفحة الرئيسية.";i.replaceWith(s)}},true);
+window.addEventListener("resize",refit);
+
+function examLabel(y,yd){y=String(y||"").trim();yd=String(yd||"").trim();if(/^\d{5}$/.test(y))y=y.slice(0,2)+y.slice(3);
+ if(yd===""||!(+yd in YD))return y?`<span class='red'>سنة الورود:</span> <bdi>${esc(y)}</bdi>`:"";
+ return `<span class='red'>ورد في:</span> <bdi>${esc(YD[+yd]+" "+y+" "+(+yd<=4?"توجيهي":"تجريبي"))}</bdi>`}
+
+function home(){stop();exam=null;
+ show(`<div class="nav">${icon("facebook","صفحتنا","fb")}${icon("about","حول","about")}</div>
+ <h1>المحترف في الفيزياء</h1><h2>توجيهي فلسطين</h2>
+ <div><img src="${IMG.physics}" alt="" style="max-width:62%;vertical-align:middle"> <img src="${IMG.physics12}" alt="" style="width:56px;vertical-align:middle"></div>
+ <div class="card">المحترف في الفيزياء هو التطبيق الثالث من سلسلة تطبيقات المحترف الإلكترونية، ويحوي ${DB.length} سؤالاً من أسئلة السنوات السابقة (وزاري، تجريبي، خارجي) من نوع الاختيار من متعدد، مع توضيح خطوات حل كل سؤال.</div>
+ <button class="btn" data-act="exams">صفحة الاختبارات</button>
+ <button class="btn alt" data-act="laws">قوانين مهمة</button>
+ <button class="btn alt" data-act="update">تحديث البيانات</button>
+ <button class="btn alt" data-act="about">تعليمات التطبيق</button>
+ <button class="btn alt" data-act="install">تثبيت التطبيق على الهاتف</button>
+ <div class="card"><b>العمل دون إنترنت</b><p id="offline" class="blue" style="font-size:14px">${offline}</p>
+ <div class="bar" id="bar" hidden><i id="barfill"></i></div><p id="imgstat" class="red" style="font-size:13px"></p>
+ <button class="btn alt" id="dlbtn" data-act="dl">تنزيل الصور للعمل دون إنترنت</button></div>
+ <p class="red"><b>الإصدار: <span class="blue">${VERSION}</span></b></p>`,
+ {install:tap(install),fb:tap(()=>window.open(FB,"_blank","noopener")),about:tap(about),exams:tap(()=>setup()),laws:tap(()=>laws()),dl:tap(downloadImages),update:tap(()=>ask("هل تريد تحديث بيانات التطبيق؟",update))});
+ imgStatus()}
+
+// الأعمدة: No;CH;L;T;N;Q;S;A;B;C;D;Y;YD;Qv;No  (الفاصل ; أو ,)
+function parseCSV(text){text=text.replace(/^\uFEFF/,"");const head=text.split("\n")[0],sep=head.split(";").length>head.split(",").length?";":",";
+ const rows=[];let r=[],f="",q=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c=='"'&&!f)q=true;else if(c==sep){r.push(f);f=""}else if(c=="\n"){r.push(f);rows.push(r);r=[];f=""}else if(c!="\r")f+=c}
+ if(f||r.length){r.push(f);rows.push(r)}return rows}
+function toDB(text){return parseCSV(text).slice(1)
+ .filter(r=>{if(r.length<14||!r[5].trim()||!/^[1-4]$/.test(r[3].trim()))return false;const li=lessonInfo(+r[2]);return li&&li.u==+r[1]})
+ .map(r=>[+r[1],+r[2],r[3].trim(),r[5].trim(),r[6].trim(),r[7].trim(),r[8].trim(),r[9].trim(),r[10].trim(),r[11],r[12],r[13]])}
+async function readData(csvUrl,mapUrl,options){
+ const [a,b]=await Promise.all([fetch(csvUrl,options),fetch(mapUrl,options)]);if(!a.ok||!b.ok)throw new Error("http");
+ const copyA=a.clone(),copyB=b.clone(),rows=toDB(new TextDecoder("utf-8",{fatal:true}).decode(await a.arrayBuffer())),map=await b.json();
+ if(!rows.length||!map||typeof map!="object")throw new Error("empty");return{rows,map,copyA,copyB}}
+async function load(){stop();show("<p class='card'>جاري تحميل الأسئلة...</p>");
+ try{const d=await readData(DATA_URL,MAP_URL);DB=d.rows;IMGMAP=d.map;home()}
+ catch(e){show(`<p class="card">تعذر تحميل الأسئلة. اتصل بالإنترنت وحاول مرة أخرى.</p><button class="btn" data-act="retry">إعادة المحاولة</button>`,{retry:load})}}
+async function update(){say("جاري التحديث، انتظر قليلاً من فضلك!");
+ try{const q="?fresh="+Date.now(),d=await readData(DATA_URL+q,MAP_URL+q,{cache:"no-store"});DB=d.rows;IMGMAP=d.map;let saved=false;
+  try{const c=await caches.open(DATA_CACHE);await c.put(DATA_URL,d.copyA);await c.put(MAP_URL,d.copyB);saved=true}catch(e){}
+  home();say(`تم التحديث: ${d.rows.length} سؤالاً.`+(saved?"":" (تعذر حفظها للعمل دون إنترنت)"))
+ }catch(e){say("فشل تحديث البيانات، تحقق من الاتصال وحاول مرة أخرى. ما زالت الأسئلة الحالية متاحة.")}}
+
+// ===== تنزيل الصور للعمل دون إنترنت =====
+let dl=false;
+const allUrls=()=>[...new Set(Object.values(IMGMAP))].map(v=>`img/${v}.jpg`);
+async function imgStatus(){const el=$("#imgstat");if(!el||!("caches" in window))return;
+ try{const c=await caches.open(IMG_CACHE),have=(await c.keys()).length,all=allUrls().length;
+  if($("#imgstat"))$("#imgstat").textContent=have>=all?"✔ جميع الصور ("+all+") محفوظة على الجهاز":`الصور المحفوظة: ${have} من ${all}`;
+  if(have>=all&&$("#dlbtn"))$("#dlbtn").hidden=true}catch(e){}}
+async function downloadImages(){
+ if(!("caches" in window))return say("هذا المتصفح لا يدعم حفظ الصور للعمل دون إنترنت.");
+ if(dl)return;dl=true;const urls=allUrls(),c=await caches.open(IMG_CACHE);let done=0,fail=0;
+ const todo=[];for(const u of urls){if(await c.match(u))done++;else todo.push(u)}
+ const paint=()=>{const f=$("#barfill"),b=$("#bar"),s=$("#imgstat");if(b)b.hidden=false;if(f)f.style.width=(done/urls.length*100)+"%";if(s)s.textContent=`جاري التنزيل: ${done} من ${urls.length}`};
+ paint();
+ for(let i=0;i<todo.length;i+=8){await Promise.all(todo.slice(i,i+8).map(async u=>{try{const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r);done++}catch(e){fail++}}));paint()}
+ dl=false;home();
+ say(fail?`تعذر تنزيل ${fail} صورة. تحقق من الاتصال ثم اضغط الزر مرة أخرى لإكمال التنزيل.`:"تم تنزيل جميع الصور. يعمل التطبيق الآن دون إنترنت.")}
+
+function about(){stop();
+ const counts=UNITS.map((u,i)=>`<li>الوحدة ${u[0]} (${u[1]}): <b class="blue">${DB.filter(r=>r[0]==i+1).length}</b><ul>${u[3].map((n,j)=>`<li>الدرس ${n}: ${u[2][j]}: <b class="blue">${DB.filter(r=>r[1]==n).length}</b></li>`).join("")}</ul></li>`).join("");
+ show(`<div class="nav">${icon("home","الرئيسية","home")}</div><h2>تعليمات ومعلومات حول المحترف في الفيزياء</h2>
+ <div class="card">يحتوي التطبيق على <b>${DB.length}</b> فقرة موزعة على الوحدات والدروس:<ul>${counts}</ul></div>
+ <div class="card"><ul><li>يمكن اختيار 10 أو 20 أو 40 فقرة لكل درس أو وحدة أو فصل، وإذا كان العدد المتوفر أقل يأخذ التطبيق العدد الفعلي.</li><li>الترتيب العشوائي للفقرات اختياري، وبدون تكرار.</li><li>مدة الإجابة عن كل فقرة دقيقتان ونصف.</li><li>تظهر الإجابة الصحيحة بعد الإجابة مباشرة، ويمكن عرض خطوات الحل.</li><li>تظهر النتيجة في نهاية الاختبار، ويمكن مراجعة الأسئلة والاطلاع على الحلول. نسبة النجاح 50%.</li><li>زر «تكبير» يعرض الصورة بحجم أكبر، ويمكن تحريكها يميناً ويساراً.</li><li>لكل فقرة رمز على الصورة بالشكل (qmnx): الحرف q يعني سؤال، وm رقم الوحدة، وn رقم الدرس، وx رقم السؤال داخل الدرس (خانتان). مثال: (q2504) يعني السؤال رقم 4 في الدرس 5 في الوحدة 2.</li><li>بعد تنزيل الصور من الصفحة الرئيسية يعمل التطبيق كاملاً دون إنترنت.</li><li>يمكن تحديث الأسئلة عند الاتصال بالإنترنت بالضغط على «تحديث البيانات».</li></ul></div>
+ <div class="card"><h2>مدقق المبحث</h2>أ. منير شاكر محمد العدم<br><span class="red" style="font-size:15px">رئيس قسم التخطيط والإحصاء في مديرية التربية والتعليم / شمال الخليل</span></div>
+ <div class="card"><h2>مسؤول التطبيق</h2>م.أسامة أبو صالح<br>واتساب: <a dir="ltr" href="https://wa.me/972569008153">+972569008153</a><br><a href="mailto:osama@nhebron.edu.ps">osama@nhebron.edu.ps</a></div>`,{home:tap(home)})}
+
+// ===== القوانين المهمة =====
+const lawZoom=new Set();
+function laws(){stop();
+ show(`<div class="nav">${icon("home","الرئيسية","home")}</div><h1>قوانين مهمة</h1>
+ ${LAWS.map(u=>`<h2 style="margin-top:18px">${esc(u[0])}</h2>${u[1].map(l=>`<div class="card"><b class="blue">${esc(l[0])}</b>${l[1].map(p=>`${p[0]?`<p style="font-size:15px;margin-top:8px">${esc(p[0])}</p>`:""}<div class="zw" style="margin-top:8px">${pic(p[1],"l",lawZoom.has(p[1]),esc(p[0]||l[0]))}</div><button class="ic" style="margin-top:8px" data-act="lz:${p[1]}">${svg(lawZoom.has(p[1])?"zoomout":"zoomin")}<span>${lawZoom.has(p[1])?"تصغير":"تكبير"}</span></button>`).join("")}</div>`).join("")}`).join("")}`,
+ {home:tap(home),lz:tap(n=>{lawZoom.has(n)?lawZoom.delete(n):lawZoom.add(n);const y=window.scrollY;laws();window.scrollTo(0,y)})})}
+
+const sel={size:0,mode:"",pick:null,open:0,rand:true};
+const cnt=rows=>rows.length;
+function choose(){const p=sel.pick;if(!p)return null;const[t,v]=p.split("-");
+ if(t=="L"){const n=+v,li=lessonInfo(n);return{rows:DB.filter(r=>r[1]==n),name:`الوحدة ${li.u}: ${UNITS[li.u-1][1]}، الدرس ${n}: ${li.t}`}}
+ if(t=="C")return{rows:DB.filter(r=>r[0]==+v),name:`الوحدة ${v}: ${UNITS[v-1][1]}`};
+ const f=SEMS[v];return{rows:DB.filter(r=>r[0]>=f[0]&&r[0]<=f[1]),name:f[2]}}
+function setup(keep){stop();if(!keep)Object.assign(sel,{size:0,mode:"",pick:null,open:0});draw()}
+function draw(){const y=window.scrollY;
+ const opt=(a,label,on,off,n)=>`<button class="opt ${on?"sel":""} ${off?"off":""}" data-act="${a}" aria-pressed="${!!on}" ${n===0?"disabled":""}>${label}${n===undefined?"":` <span class="cnt">(${n})</span>`}</button>`;
+ let list="";
+ if(sel.size&&sel.mode=="L")list=UNITS.map((u,i)=>`<details data-u="${i+1}" ${sel.open==i+1?"open":""}><summary>الوحدة ${u[0]} - ${u[1]}</summary>${u[2].map((t,j)=>opt(`pick:L-${u[3][j]}`,`${u[3][j]}- ${t}`,sel.pick==`L-${u[3][j]}`,false,DB.filter(r=>r[1]==u[3][j]).length)).join("")}</details>`).join("");
+ if(sel.size&&sel.mode=="C")list=UNITS.map((u,i)=>opt(`pick:C-${i+1}`,`الوحدة ${u[0]} - ${u[1]}`,sel.pick==`C-${i+1}`,false,DB.filter(r=>r[0]==i+1).length)).join("");
+ if(sel.size&&sel.mode=="F")list=[1,2,12].map(k=>opt(`pick:F-${k}`,SEMS[k][2],sel.pick==`F-${k}`,false,DB.filter(r=>r[0]>=SEMS[k][0]&&r[0]<=SEMS[k][1]).length)).join("");
+ const c=choose(),total=c?Math.min(sel.size,c.rows.length):0;
+ show(`<div class="nav">${icon("home","الرئيسية","home")}</div><h1>الفيزياء</h1><p><b>للصف الثاني عشر – الفرع العلمي والصناعي</b></p>
+ <div class="row" style="align-items:flex-start;margin-top:8px"><div><h2>موضوع الاختبار</h2>${[["L","حسب الدرس"],["C","حسب الوحدة"],["F","حسب الفصل"]].map(m=>opt("mode:"+m[0],m[1],sel.mode==m[0])).join("")}</div>
+ <div><h2>فقرات الاختبار</h2>${[10,20,40].map(s=>opt("size:"+s,s+(s==10?" فقرات":" فقرة"),sel.size==s,!sel.mode)).join("")}</div></div>
+ ${c?"":list}${c?`<div class="card" id="info">${total?`<h2>تعليمات الاختبار</h2>يتكون الاختبار من <b>${total}</b> ${total<=10?"فقرات":"فقرة"} في الفيزياء، ${esc(c.name)}، وعلى المشترك الإجابة عنها جميعها.
+ <button class="opt ${sel.rand?"sel":""}" data-act="rand" aria-pressed="${sel.rand}">ترتيب عشوائي للفقرات</button><button class="btn" data-act="start">ابدأ الاختبار</button>`:"لا تتوفر أسئلة في هذا الموضوع!"}<button class="btn alt" data-act="back">تغيير الموضوع</button></div>`:(!sel.mode?"<p class='card'>اختر موضوع الاختبار أولاً</p>":!sel.size?"<p class='card'>اختر عدد الفقرات</p>":"")}`,
+ {home:tap(home),mode:tap(m=>{Object.assign(sel,{mode:m,size:0,pick:null,open:0});draw()}),
+  size:tap(s=>{if(!sel.mode)return say("اختر موضوع الاختبار أولاً");sel.size=+s;sel.pick=null;draw()}),
+  pick:tap(p=>{sel.pick=p;if(p[0]=="L")sel.open=lessonInfo(+p.slice(2)).u;draw()}),
+  back:tap(()=>{sel.pick=null;draw()}),
+  rand:tap(()=>{sel.rand=!sel.rand;draw()}),
+  start:tap(()=>{const ch=choose(),rows=(sel.rand?shuffle(ch.rows):ch.rows).slice(0,total);start(rows,ch.name)})},true);
+ window.scrollTo(0,y)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// choice: 1-4 = إجابة المشترك، "pass" = تجاوز، "time" = انتهى الوقت
+function start(rows,name){exam={rows,name,i:0,choices:[],shown:false,t:TIME,end:0,zq:false,zs:false,sol:false};question()}
+function question(){stop();Object.assign(exam,{shown:false,t:TIME,end:Date.now()+TIME*1000,zq:false,zs:false,sol:false});quiz();ticker=setInterval(tick,250)}
+function tick(){if(!exam||exam.choices[exam.i]!==undefined)return;exam.t=Math.max(0,Math.ceil((exam.end-Date.now())/1000));
+ const el=$("#time");if(el)el.textContent=clock(exam.t);
+ if(!exam.t){clearInterval(ticker);$("#modal").hidden=true;exam.choices[exam.i]="time";exam.shown=true;play("fail");quiz();say("انتهى وقت إجابة السؤال!")}}
+const clock=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;
+function tally(){const s={ok:0,bad:0,pass:0,time:0};exam.choices.forEach((c,i)=>{if(c=="pass")s.pass++;else if(c=="time")s.time++;else if(String(c)==exam.rows[i][2])s.ok++;else s.bad++});return s}
+function answers(r,choice,showRight,enabled){return [1,2,3,4].map(k=>{let state="",mark="أبجد"[k-1];
+ if(showRight&&String(k)==r[2]){state="ok";mark=svg("t")}
+ if(choice===k){if(String(k)==r[2]){state="ok";mark=svg("t")}else{state="bad";mark=svg("f")}}
+ return `<button class="ans ${state}" data-act="ans:${k}" aria-label="الخيار ${"أبجد"[k-1]}" ${enabled?"":"disabled"}><span class="key">${mark}</span><span class="txt">${pic(r[4+k],"o",false,"الخيار "+"أبجد"[k-1])}</span></button>`}).join("")}
+function solution(r,zoom){return `<div class="card sol" id="sol"><h2>خطوات الحل</h2><div class="zw">${pic(r[4],"s",zoom,"خطوات الحل")}</div><button class="ic" style="margin-top:10px" data-act="zs">${svg(zoom?"zoomout":"zoomin")}<span>${zoom?"تصغير":"تكبير"}</span></button></div>`}
+function quiz(keep){const e=exam,r=e.rows[e.i],c=e.choices[e.i],done=c!==undefined,s=tally(),last=e.i==e.rows.length-1;
+ const answered=typeof c=="number";
+ show(`<div class="nav">${icon("exit","خروج","quit")}${icon(mute?"mute":"speaker",mute?"كتم":"تشغيل","mute")}</div>
+ <p class="blue" style="font-size:13px;margin-bottom:6px"><b>${esc(e.name)}</b></p>
+ <div class="stats"><span>رقم السؤال: <b>${e.i+1}</b></span><span>عدد الأسئلة: <b>${e.rows.length}</b></span><span>الإجابات الخاطئة: <b>${s.bad}</b></span><span>الإجابات الصحيحة: <b>${s.ok}</b></span><span>المتجاوز عنها: <b>${s.pass}</b></span><span>المتجاوزة للوقت: <b>${s.time}</b></span></div>
+ <div class="qbox"><div class="qhead"><span class="timer">${svg("timer")}<span id="time">${clock(e.t)}</span></span><span>${examLabel(r[9],r[10])}</span></div>
+ <div class="qimg zw">${pic(r[3],"q",e.zq,"نص السؤال")}</div>
+ <div class="tools"><button class="ic" data-act="zq">${svg(e.zq?"zoomout":"zoomin")}<span>${e.zq?"تصغير":"تكبير"}</span></button><span>${r[11]?"رمز السؤال: <bdi>"+esc(r[11])+"</bdi>":""}</span></div>
+ <div class="actions">${!done?`<button class="btn alt" data-act="skip">تجاوز السؤال</button>`:e.shown?`<div class="row"><button class="btn alt" data-act="sol">${e.sol?"إخفاء الحل":"عرض الحل"}</button><button class="btn" data-act="next">${last?"عرض النتيجة":"السؤال التالي"}</button></div>`:""}</div></div>
+ ${answers(r,answered?c:null,e.shown,!done)}${e.shown&&e.sol?solution(r,e.zs):""}`,
+ {quit:tap(()=>ask("هل تريد الخروج من الاختبار؟",home)),
+  mute:()=>{mute=!mute;store.set("mute",mute);play("click");quiz(true)},
+  zq:tap(()=>{e.zq=!e.zq;quiz(true)}),zs:tap(()=>{e.zs=!e.zs;quiz(true)}),
+  sol:tap(()=>{e.sol=!e.sol;quiz(true);if(e.sol)requestAnimationFrame(()=>{const el=$("#sol");el&&el.scrollIntoView({behavior:"smooth",block:"start"})})}),
+  skip:tap(()=>ask("هل تريد تجاوز هذه الفقرة؟",()=>{if(exam!==e||e.choices[e.i]!==undefined)return;clearInterval(ticker);e.choices[e.i]="pass";play("fail");if(last){e.shown=true;quiz()}else{e.i++;question()}})),
+  ans:k=>{if(e.choices[e.i]!==undefined)return;k=+k;clearInterval(ticker);e.choices[e.i]=k;play(String(k)==r[2]?"pass":"fail");quiz(true);reveal=setTimeout(()=>{e.shown=true;quiz(true)},2000)},
+  next:tap(()=>{if(last)result(true);else{e.i++;question()}})},keep)}
+
+function result(sound){stop();const e=exam,s=tally(),avg=s.ok/e.rows.length*100,win=avg>=50;if(sound)play(win?"pass":"fail");
+ show(`<h1 class="red">${win?"ألف مبارك... نجحت في الاختبار":"للأسف... لم تنجح في الاختبار"}</h1><img src="${IMG[win?"pass":"fail"]}" alt="" width="100">
+ <div class="card">عدد الأسئلة: ${e.rows.length}<br>الإجابات الصحيحة: ${s.ok}<br>الإجابات الخاطئة: ${s.bad}<br>المتجاوزة للوقت: ${s.time}<br>المتجاوز عنها: ${s.pass}</div>
+ <h2>نسبة النجاح: <span class="blue">${avg.toFixed(1)}%</span></h2>
+ <div class="nav" style="flex-wrap:wrap;gap:14px">${icon("review","مراجعة الاختبار","review")}${icon("new","اختبار جديد","fresh")}${icon("home","الرئيسية","home")}</div>`,
+ {review:tap(()=>review(0)),fresh:tap(()=>ask("هل تريد إنشاء اختبار جديد؟",()=>setup())),home:tap(home)})}
+
+const rv={q:false,s:false,sol:false};
+function review(i,keep){const e=exam,r=e.rows[i],c=e.choices[i];if(!keep)Object.assign(rv,{q:false,s:false,sol:false});
+ const hint=c=="pass"?["المشترك تجاوز عن هذه الفقرة!","passlogo"]:c=="time"?["المشترك تجاوز الوقت المحدد في الإجابة عن هذه الفقرة!","timeless"]:String(c)==r[2]?["إجابة المشترك صحيحة","pass"]:["إجابة المشترك خاطئة!","fail"];
+ show(`<div class="nav">${icon("return","النتيجة","res")}${icon("new","جديد","fresh")}${icon("home","الرئيسية","home")}</div>
+ <h2>مراجعة الاختبار – السؤال <span class="blue">${i+1}</span> من ${e.rows.length}</h2>
+ <div class="qbox"><div class="qhead"><span></span><span>${examLabel(r[9],r[10])}</span></div><div class="qimg zw">${pic(r[3],"q",rv.q,"نص السؤال")}</div>
+ <div class="tools"><button class="ic" data-act="zq">${svg(rv.q?"zoomout":"zoomin")}<span>${rv.q?"تصغير":"تكبير"}</span></button><span>${r[11]?"رمز السؤال: <bdi>"+esc(r[11])+"</bdi>":""}</span></div>
+ <div class="row">${icon("prev","السابق","go:"+(i-1),i?"":"disabled")}${icon("next","التالي","go:"+(i+1),i<e.rows.length-1?"":"disabled")}</div></div>
+ <p class="card blue"><img src="${IMG[hint[1]]}" alt="" width="44" style="vertical-align:middle"> <b>${hint[0]}</b></p>
+ ${answers(r,typeof c=="number"?c:null,true,false)}
+ <button class="btn alt" data-act="sol">${svg(rv.sol?"hide":"show")} ${rv.sol?"إخفاء الحل":"عرض الحل"}</button>${rv.sol?solution(r,rv.s):""}`,
+ {res:tap(()=>result(false)),fresh:tap(()=>ask("هل تريد إنشاء اختبار جديد؟",()=>setup())),home:tap(home),go:tap(x=>review(+x)),
+  zq:tap(()=>{rv.q=!rv.q;review(i,true)}),zs:tap(()=>{rv.s=!rv.s;review(i,true)}),sol:tap(()=>{rv.sol=!rv.sol;review(i,true)})},keep)}
+
+let offline="",prompter=null;
+function setOffline(t){offline=t;const el=$("#offline");if(el)el.textContent=t}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompter=e});
+function install(){if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return say("التطبيق مثبت وتستخدمه الآن.");
+ if(prompter){prompter.prompt();prompter=null;return}
+ say(/iphone|ipad|ipod/i.test(navigator.userAgent)?"على آيفون: افتح الرابط في Safari، ثم اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».":"من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».")}
+if("serviceWorker" in navigator&&window.isSecureContext){setOffline("جاري التجهيز للعمل دون إنترنت...");
+ navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>setOffline("✔ الواجهة والأسئلة جاهزة للعمل دون إنترنت")).catch(()=>setOffline("تعذر التجهيز للعمل دون إنترنت"))}
+else setOffline("العمل دون إنترنت يحتاج فتح التطبيق عبر رابط آمن (https).");
+app.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.u){if(d.open){sel.open=+d.dataset.u;app.querySelectorAll("details").forEach(o=>{if(o!==d)o.open=false})}}},true);
+load();
+</script>
+</body>
+</html>
